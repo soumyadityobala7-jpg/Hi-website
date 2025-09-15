@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorry Website</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #fff6fb;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .page {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+    .page.active {
+      display: flex;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      max-width: 500px;
+      text-align: center;
+    }
+    h1, h2 {
+      color: #ff3b82;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    button {
+      background: #ff3b82;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin-top: 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff5c9d;
+    }
+    .panda-area {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .panda {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      animation: float 3s ease-in-out infinite;
+    }
+    .panda:nth-child(2) {
+      animation-delay: 1s;
+    }
+    .panda:nth-child(3) {
+      animation-delay: 2s;
+    }
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Opening Page -->
+<div id="page1" class="page active">
+  <div class="card">
+    <img src="https://i.postimg.cc/T3LYMF7F/cartoon-network-escandalosos.webp" alt="Cute Bear" class="bear">
+    <h1>Dear Kuttus ❤️</h1>
+    <p>I have a message for you...</p>
+    <p>Please click on this button 👇</p>
+    <button onclick="goPage(2)">Open Message</button>
+  </div>
+</div>
+
+<style>
+  .bear {
+    width: 120px;
+    margin-bottom: 15px;
+    animation: peek 3s ease-in-out infinite;
+  }
+  @keyframes peek {
+    0%   { transform: translateX(-20px); opacity: 0.8; }
+    50%  { transform: translateX(0px); opacity: 1; }
+    100% { transform: translateX(-20px); opacity: 0.8; }
+  }
+</style>
+
+
+<!-- Sorry Page -->
+<div id="page2" class="page">
+  <div class="card">
+    <h2>💔 I’m Really Sorry Kuttus💔</h2>
+    <p>
+      I know I made a mistake... Please forgive me 🙏 My Love ❤️
+I’m deeply sorry for the way I spoke to you. I know my words hurt you, and that thought breaks my heart. You mean the world to me, and the last thing I ever want is to make you feel upset because of me. Please forgive me, baby. I’ll do everything I can to be gentler, kinder, and to always protect your smile. I love you more than words can express, and I’m truly sorry from the bottom of my heart. 💖 <br>
+      You mean the world to me, and I never want to hurt you again. ❤️
+    </p>
+
+    <!-- Moving Panda Stickers -->
+    <div class="panda-area">
+      <img src="https://i.postimg.cc/J00c1RBj/love-hug.gif" class="panda" alt="Panda1">
+      <img src="https://i.postimg.cc/Fs2g45FJ/milk-and-mocha.gif" class="panda" alt="Panda2">
+      <img src="https://i.postimg.cc/4xkt06w6/tkthao219-bubududu.gif" class="panda" alt="Panda3">
+    </div>
+  </div>
+</div>
+
+<script>
+  function goPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
